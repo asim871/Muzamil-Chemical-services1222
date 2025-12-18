@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مزمل کیمیکل سروسز | چھت لیکیج اور سیپج حل</title>
+  <meta name="description" content="مزمل کیمیکل سروسز چھت لیکیج، دیواروں کی سیپج اور واٹر پروفنگ کے جدید اور مستقل حل فراہم کرتی ہے۔" />
+  
+  <!-- Jameel Noori Nastaleeq Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq';
+      src: url('https://cdn.jsdelivr.net/gh/tariqrahim/jameel-noori-nastaleeq@latest/JameelNooriNastaleeq.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/tariqrahim/jameel-noori-nastaleeq@latest/JameelNooriNastaleeq.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --primary: #0a4d4e;
+      --secondary: #1a8891;
+      --accent: #ff6b35;
+      --accent-light: #ffa577;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gradient-1: linear-gradient(135deg, #0a4d4e 0%, #1a8891 100%);
+      --gradient-2: linear-gradient(135deg, #ff6b35 0%, #ffa577 100%);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Jameel Noori Nastaleeq', serif;
+      color: var(--dark);
+      background: #ffffff;
+      line-height: 2;
+      overflow-x: hidden;
+    }
+    
+    a { 
+      text-decoration: none; 
+      color: inherit; 
+      transition: all 0.3s ease;
+    }
+
+    /* Header Styles */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    
+    .nav {
+      max-width: 1400px;
+      margin: auto;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo { 
+      font-size: 26px; 
+      font-weight: 700; 
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav ul { 
+      list-style: none; 
+      display: flex; 
+      gap: 32px; 
+      font-weight: 600;
+      font-size: 18px;
+    }
+    
+    .nav ul li a {
+      position: relative;
+      padding: 8px 0;
+    }
+    
+    .nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-2);
+      transition: width 0.3s ease;
+    }
+    
+    .nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(10,77,78,0.95) 0%, rgba(26,136,145,0.9) 100%),
+                  url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920') center/cover no-repeat;
+      color: #ffffff; 
+      padding: 180px 40px 140px; 
+      text-align: center;
+      overflow: hidden;
+    }
+    
+    /* Animated background particles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center no-repeat;
+      background-size: cover;
+      opacity: 0.3;
+      animation: waveFloat 8s ease-in-out infinite;
+    }
+    
+    /* Floating particles */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+      background-size: 50px 50px, 80px 80px;
+      background-position: 0 0, 40px 40px;
+      animation: particleFloat 20s linear infinite;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero h1 { 
+      font-size: 52px; 
+      max-width: 1000px; 
+      margin: auto;
+      line-height: 1.4;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: fadeInUp 1s ease, textGlow 3s ease-in-out infinite;
+    }
+    
+    .hero p { 
+      max-width: 850px; 
+      margin: 30px auto 50px; 
+      font-size: 22px;
+      opacity: 0.95;
+      animation: fadeInUp 1s ease 0.3s both, fadeInOut 4s ease-in-out 1s infinite;
+    }
+    
+    .btn { 
+      background: var(--gradient-2);
+      color: white;
+      padding: 18px 45px; 
+      border-radius: 50px; 
+      font-weight: 700;
+      font-size: 18px;
+      display: inline-block;
+      box-shadow: 0 8px 24px rgba(255,107,53,0.4);
+      transition: all 0.3s ease;
+      animation: fadeInUp 1s ease 0.6s both, pulse 2s ease-in-out 2s infinite;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 32px rgba(255,107,53,0.5);
+      animation: none;
+    }
+    
+    /* Keyframe Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 1; }
+    }
+    
+    @keyframes textGlow {
+      0%, 100% { 
+        text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      }
+      50% { 
+        text-shadow: 0 4px 20px rgba(255,255,255,0.3),
+                     0 0 30px rgba(255,170,119,0.4);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 8px 24px rgba(255,107,53,0.4);
+      }
+      50% { 
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(255,107,53,0.6);
+      }
+    }
+    
+    @keyframes waveFloat {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(-10px) translateX(10px); }
+      50% { transform: translateY(0) translateX(20px); }
+      75% { transform: translateY(10px) translateX(10px); }
+    }
+    
+    @keyframes particleFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-100px); }
+    }
+
+    /* Section Styles */
+    section { 
+      max-width: 1400px; 
+      margin: auto; 
+      padding: 100px 40px; 
+    }
+    
+    .section-title { 
+      text-align: center; 
+      margin-bottom: 70px; 
+    }
+    
+    .section-title h2 { 
+      font-size: 42px; 
+      color: var(--primary);
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-2);
+      border-radius: 2px;
+    }
+    
+    .section-title p {
+      font-size: 18px;
+      color: #6c757d;
+      margin-top: 24px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Services Section */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--gradient-2);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    
+    .card:hover img {
+      transform: scale(1.1);
+    }
+    
+    .card-content { 
+      padding: 32px; 
+    }
+    
+    .card h3 { 
+      color: var(--primary); 
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+    
+    .card p {
+      color: #6c757d;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      background: var(--gradient-1);
+      color: white;
+      padding: 80px 40px;
+      margin: 80px 0;
+    }
+    
+    .stats-container {
+      max-width: 1400px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 48px;
+      text-align: center;
+    }
+    
+    .stat-item h3 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    
+    .stat-item p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+    }
+    
+    .gallery img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.15);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to top, rgba(10,77,78,0.9) 0%, rgba(10,77,78,0) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-overlay p {
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Features Section */
+    .features { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+      gap: 32px; 
+      text-align: center; 
+    }
+    
+    .feature-item {
+      padding: 40px 24px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    
+    .feature-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--gradient-2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 36px;
+    }
+    
+    .feature-item h4 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    
+    .feature-item p {
+      color: #6c757d;
+      font-size: 16px;
+    }
+
+    /* Contact Section */
+    #contact {
+      background: var(--light);
+    }
+    
+    .contact-box {
+      background: white;
+      color: var(--dark);
+      border-radius: 24px;
+      padding: 70px 50px;
+      max-width: 800px;
+      margin: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .contact-box h2 {
+      color: var(--primary);
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    
+    .contact-box > p {
+      color: #6c757d;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin: 32px 0;
+      padding: 24px;
+      background: var(--light);
+      border-radius: 12px;
+    }
+    
+    .contact-info-item {
+      text-align: center;
+    }
+    
+    .contact-info-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    
+    .contact-info-item a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    form { 
+      display: grid; 
+      gap: 20px; 
+      margin-top: 32px; 
+    }
+    
+    input, textarea { 
+      padding: 18px 20px; 
+      border-radius: 12px; 
+      border: 2px solid #e9ecef;
+      font-family: 'Jameel Noori Nastaleeq', serif;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,107,53,0.1);
+    }
+    
+    button { 
+      background: var(--gradient-2);
+      color: white;
+      border: none; 
+      padding: 18px; 
+      border-radius: 12px; 
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(255,107,53,0.3);
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+    }
+
+    /* Footer */
+    footer { 
+      text-align: center; 
+      padding: 48px 24px; 
+      background: linear-gradient(135deg, #0a4d4e 0%, #1a8891 100%);
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: auto;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent-light);
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+    }
+    
+    .whatsapp-button {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      animation: whatsappPulse 2s infinite;
+    }
+    
+    .whatsapp-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.6);
+    }
+    
+    .whatsapp-button svg {
+      width: 35px;
+      height: 35px;
+      fill: white;
+    }
+    
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 70px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      color: var(--dark);
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+    }
+    
+    @keyframes whatsappPulse {
+      0%, 100% {
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      }
+      50% {
+        box-shadow: 0 4px 24px rgba(37, 211, 102, 0.8);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav {
+        padding: 16px 24px;
+      }
+      
+      .logo {
+        font-size: 22px;
+      }
+      
+      .nav ul {
+        gap: 16px;
+        font-size: 16px;
+      }
+      
+      .hero {
+        padding: 100px 24px 80px;
+      }
+      
+      .hero h1 {
+        font-size: 36px;
+      }
+      
+      .hero p {
+        font-size: 18px;
+      }
+      
+      .section-title h2 {
+        font-size: 32px;
+      }
+      
+      section {
+        padding: 60px 24px;
+      }
+      
+      .contact-box {
+        padding: 40px 30px;
+      }
+      
+      .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .whatsapp-button {
+        width: 55px;
+        height: 55px;
+      }
+      
+      .whatsapp-tooltip {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">مزمل کیمیکل سروسز</div>
+    <ul>
+      <li><a href="#services">سروسز</a></li>
+      <li><a href="#about">ہم کیوں؟</a></li>
+      <li><a href="#contact">رابطہ</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>چھت لیکیج اور سیپج کے مستقل اور جدید حل</h1>
+    <p>ہم عالمی معیار کے مطابق واٹر پروفنگ اور کیمیکل ٹریٹمنٹ کے ذریعے آپ کے گھر اور عمارت کو مکمل تحفظ فراہم کرتے ہیں۔</p>
+    <a href="#contact" class="btn">مفت معائنہ حاصل کریں</a>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-item">
+      <h3>500+</h3>
+      <p>مکمل شدہ پروجیکٹس</p>
+    </div>
+    <div class="stat-item">
+      <h3>15+</h3>
+      <p>سال کا تجربہ</p>
+    </div>
+    <div class="stat-item">
+      <h3>100%</h3>
+      <p>صارف اطمینان</p>
+    </div>
+    <div class="stat-item">
+      <h3>5 سال</h3>
+      <p>گارنٹی</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-title">
+    <h2>ہماری سروسز</h2>
+    <p>آپ کے گھر اور عمارت کے لیے جدید ترین واٹر پروفنگ حل</p>
+  </div>
+  <div class="services">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600" alt="چھت لیکیج ٹریٹمنٹ">
+      <div class="card-content">
+        <h3>چھت لیکیج ٹریٹمنٹ</h3>
+        <p>چھت سے پانی ٹپکنے کا مستقل اور پائیدار حل۔ جدید ترین کیمیکل استعمال کرتے ہوئے مکمل واٹر پروفنگ۔</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600" alt="دیوار سیپج">
+      <div class="card-content">
+        <h3>دیوار اور چھت کی سیپج</h3>
+        <p>نمی اور سیلن سے مکمل حفاظت۔ دیواروں کی نمی کا مستقل علاج اور حل۔</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600" alt="باتھ روم لیکیج">
+      <div class="card-content">
+        <h3>باتھ روم اور کچن لیکیج</h3>
+        <p>بغیر ٹائل توڑے جدید کیمیکل سلوشن۔ نقصان کے بغیر مکمل حل۔</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600" alt="بیسمنٹ واٹر پروفنگ">
+      <div class="card-content">
+        <h3>بیسمنٹ واٹر پروفنگ</h3>
+        <p>زیر زمین پانی کے دباؤ سے تحفظ۔ بیسمنٹ کو خشک اور محفوظ رکھیں۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-title">
+    <h2>پروجیکٹس (پہلے اور بعد)</h2>
+    <p>ہمارے کامیاب پروجیکٹس دیکھیں اور معیار کا اندازہ لگائیں</p>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600" alt="چھت لیکیج پہلے">
+      <div class="gallery-overlay">
+        <p>چھت لیکیج - پہلے</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=600" alt="چھت واٹر پروفنگ مکمل">
+      <div class="gallery-overlay">
+        <p>چھت واٹر پروفنگ - مکمل</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600" alt="دیوار سیپج ٹریٹمنٹ">
+      <div class="gallery-overlay">
+        <p>دیوار سیپج ٹریٹمنٹ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600" alt="چھت کی مرمت">
+      <div class="gallery-overlay">
+        <p>چھت کی مرمت کا کام</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600" alt="دیوار کی نمی کا حل">
+      <div class="gallery-overlay">
+        <p>دیوار کی نمی کا حل</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600" alt="بیسمنٹ واٹر پروفنگ">
+      <div class="gallery-overlay">
+        <p>بیسمنٹ واٹر پروفنگ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600" alt="باتھ روم لیکیج کا حل">
+      <div class="gallery-overlay">
+        <p>باتھ روم واٹر پروفنگ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1581092918484-8313e1f962ef?w=600" alt="کچن واٹر پروفنگ">
+      <div class="gallery-overlay">
+        <p>کچن واٹر پروفنگ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600" alt="تعمیراتی واٹر پروفنگ">
+      <div class="gallery-overlay">
+        <p>تعمیراتی واٹر پروفنگ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600" alt="کیمیکل ٹریٹمنٹ">
+      <div class="gallery-overlay">
+        <p>جدید کیمیکل ٹریٹمنٹ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?w=600" alt="رہائشی عمارت واٹر پروفنگ">
+      <div class="gallery-overlay">
+        <p>رہائشی عمارت واٹر پروفنگ</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="تجارتی عمارت پروجیکٹ">
+      <div class="gallery-overlay">
+        <p>تجارتی عمارت واٹر پروفنگ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h2>مزمل کیمیکل سروسز کیوں؟</h2>
+    <p>ہمارے ساتھ کام کرنے کی وجوہات</p>
+  </div>
+  <div class="features">
+    <div class="feature-item">
+      <div class="feature-icon">🏆</div>
+      <h4>عالمی معیار کے مٹیریل</h4>
+      <p>بہترین کوالٹی کی درآمدی کیمیکلز</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">👨‍🔧</div>
+      <h4>تجربہ کار ٹیم</h4>
+      <p>15 سال سے زائد کا پیشہ ورانہ تجربہ</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">✅</div>
+      <h4>طویل مدتی گارنٹی</h4>
+      <p>5 سال تک کی تحریری گارنٹی</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">😊</div>
+      <h4>مکمل صارف اطمینان</h4>
+      <p>500+ خوش صارفین کا اعتماد</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <h2>ہم سے رابطہ کریں</h2>
+    <p>مفت معائنہ اور مشورے کے لیے ابھی رابطہ کریں</p>
+  </div>
+  <div class="contact-box">
+    <h2>مفت معائنہ بُک کریں</h2>
+    <p>اپنا مسئلہ بتائیں، ہم آپ کو بہترین حل فراہم کریں گے</p>
+    
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <strong>📞 فون کریں</strong>
+        <a href="tel:+923001234567">0300-1234567</a>
+      </div>
+      <div class="contact-info-item">
+        <strong>📧 ای میل</strong>
+        <a href="mailto:info@muzamilchemical.com">info@muzamilchemical.com</a>
+      </div>
+      <div class="contact-info-item">
+        <strong>📍 دفتر</strong>
+        <span>لاہور، پاکستان</span>
+      </div>
+    </div>
+    
+    <form id="contactForm">
+      <input type="text" id="userName" placeholder="آپ کا نام" required>
+      <input type="tel" id="userPhone" placeholder="موبائل نمبر" required>
+      <input type="email" id="userEmail" placeholder="ای میل (اختیاری)">
+      <textarea rows="4" id="userMessage" placeholder="اپنا مسئلہ تفصیل سے لکھیں" required></textarea>
+      <button type="submit">درخواست جمع کریں</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#services">سروسز</a>
+      <a href="#gallery">گیلری</a>
+      <a href="#about">ہمارے بارے میں</a>
+      <a href="#contact">رابطہ</a>
+    </div>
+    <p>© 2025 مزمل کیمیکل سروسز۔ جملہ حقوق محفوظ ہیں۔</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/923257940355?text=السلام علیکم! میں واٹر پروفنگ کے بارے میں معلومات چاہتا ہوں" 
+     class="whatsapp-button" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     aria-label="WhatsApp پر رابطہ کریں">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 7.933-2.127c2.42 1.37 5.173 2.127 8.067 2.127 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.467c-2.482 0-4.908-0.646-7.07-1.87l-0.507-0.292-4.713 1.262 1.262-4.669-0.292-0.508c-1.207-2.100-1.847-4.507-1.847-6.957 0-7.384 6.083-13.467 13.467-13.467s13.467 6.083 13.467 13.467-6.083 13.467-13.467 13.467zM21.713 18.017c-0.292-0.146-1.725-0.852-1.993-0.95-0.267-0.097-0.462-0.146-0.657 0.146s-0.755 0.95-0.926 1.145c-0.171 0.195-0.341 0.219-0.633 0.073s-1.234-0.456-2.35-1.448c-0.868-0.773-1.454-1.727-1.625-2.019s-0.018-0.45 0.128-0.595c0.131-0.131 0.292-0.341 0.438-0.511s0.195-0.292 0.292-0.487c0.097-0.195 0.049-0.365-0.024-0.511s-0.657-1.584-0.901-2.171c-0.238-0.571-0.479-0.494-0.657-0.503-0.17-0.008-0.365-0.010-0.56-0.010s-0.511 0.073-0.779 0.365c-0.267 0.292-1.022 0.999-1.022 2.438s1.046 2.828 1.192 3.023c0.146 0.195 2.059 3.138 4.986 4.401 0.696 0.3 1.239 0.479 1.663 0.614 0.699 0.219 1.335 0.188 1.837 0.114 0.561-0.083 1.725-0.706 1.968-1.387s0.243-1.267 0.17-1.387c-0.073-0.12-0.267-0.195-0.56-0.341z"/>
+    </svg>
+    <span class="whatsapp-tooltip">واٹس ایپ پر رابطہ کریں</span>
+  </a>
+</div>
+
+<script>
+  // Contact Form to WhatsApp Integration
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const name = document.getElementById('userName').value;
+    const phone = document.getElementById('userPhone').value;
+    const email = document.getElementById('userEmail').value;
+    const message = document.getElementById('userMessage').value;
+    
+    // Create WhatsApp message
+    let whatsappMessage = `السلام علیکم!%0a%0a`;
+    whatsappMessage += `*نام:* ${name}%0a`;
+    whatsappMessage += `*موبائل:* ${phone}%0a`;
+    if (email) {
+      whatsappMessage += `*ای میل:* ${email}%0a`;
+    }
+    whatsappMessage += `%0a*مسئلہ:*%0a${message}`;
+    
+    // Open WhatsApp with the message
+    const whatsappURL = `https://wa.me/923257940355?text=${whatsappMessage}`;
+    window.open(whatsappURL, '_blank');
+    
+    // Optional: Reset form after submission
+    // this.reset();
+  });
+</script>
+
+</body>
+</html>
